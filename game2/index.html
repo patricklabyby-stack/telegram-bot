@@ -247,7 +247,7 @@ cv.addEventListener('pointerdown',e=>{
  const[px,py]=cpos(e);
  if((state==='play'||state==='ready')&&Math.hypot(px-920,py-28)<30){setPause();return}
  if(state==='ready'||state==='paused'||state==='end'){menuTap(px,py);return}
- if(!js.on){js.on=true;js.id=e.pointerId;js.ox=px;js.oy=py;js.dx=js.dy=0;cv.setPointerCapture(e.pointerId)}
+ if(!js.on){js.on=true;js.id=e.pointerId;js.ox=px;js.oy=py;js.dx=js.dy=0;try{cv.setPointerCapture(e.pointerId)}catch(err){}}
  else if(state==='play'){P.a=Math.atan2(py-(P.y-12),px-P.x)}
 });
 cv.addEventListener('pointermove',e=>{
@@ -395,6 +395,7 @@ function drawOverlay(){
 }
 
 function render(){
+ if(!x)return;
  x.save();
  if(shake>0)x.translate((Math.random()-.5)*shake*1.4,(Math.random()-.5)*shake*1.4);
  drawBg();drawDrones();drawNotes();drawArkasha();drawPartsAndFloats();drawHud();
@@ -402,7 +403,10 @@ function render(){
  x.restore();
 }
 
-function loop(){step();render();requestAnimationFrame(loop)}
+function loop(){
+ try{step();render()}catch(e){console.error(e)}
+ requestAnimationFrame(loop);
+}
 
 const sndb=document.getElementById('snd'),sndIco=document.getElementById('snd-ico');
 sndb.addEventListener('click',()=>{
@@ -413,7 +417,7 @@ sndb.addEventListener('click',()=>{
 });
 
 function resize(){
- const vw=window.innerWidth,vh=window.innerHeight;
+ const vw=window.innerWidth||960,vh=window.innerHeight||540;
  rotated=touch&&vh>vw*1.12;
  if(rotated){
   cv.style.width=vh+'px';cv.style.height=vw+'px';
