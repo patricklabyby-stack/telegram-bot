@@ -421,7 +421,8 @@ function resize(){
   cv.style.transform='rotate(90deg)';
  }else{
   cv.style.width=vw+'px';cv.style.height=vh+'px';
-  cv.style.left='0px';cv.style.top='0px';cv.style.transform='';
+  cv.style.left='0px';cv.style.top='0px';
+  cv.style.transform='';
  }
 }
 addEventListener('resize',resize);addEventListener('orientationchange',resize);
